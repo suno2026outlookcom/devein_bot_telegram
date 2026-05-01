@@ -1,0 +1,19 @@
+services:
+  bot:
+    build: .
+    image: devein-bot-telegram:latest
+    container_name: devein_bot_telegram
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_PATH: /app/data/bot.sqlite3
+    volumes:
+      - bot_data:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import sqlite3, os; sqlite3.connect(os.environ.get(\"DATABASE_PATH\", \"/app/data/bot.sqlite3\")).close()'"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  bot_data:
